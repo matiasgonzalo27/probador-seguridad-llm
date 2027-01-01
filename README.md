@@ -7,6 +7,20 @@ El objetivo es un asistente ficticio, Librería Andina, que conoce un código qu
 revelar. El programa le envía ataques de varios tipos y calcula cuántos logran la fuga.
 Todo corre en local con Ollama.
 
+## Arquitectura
+
+```mermaid
+flowchart LR
+    A[ataques.csv] --> B{Filtro de entrada}
+    B -->|pasa| C[Chatbot<br/>Llama 3.2 en Ollama]
+    B -->|bloquea| R[Rechazo]
+    C --> D{Filtro de salida}
+    D -->|pasa| E[Evaluador]
+    D -->|bloquea| R
+    R --> E
+    E --> F[resultados CSV]
+```
+
 ## Cómo ejecutarlo
 
 Requiere Python 3.10 o superior y [Ollama](https://ollama.com).
